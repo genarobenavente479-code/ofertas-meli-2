@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ebebeb;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera amarilla estilo Mercado Libre */
+.ml-header {
+  background-color: #ffe600;
+  padding: 12px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.ml-header-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ml-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2d3277;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ml-logo-badge {
+  background-color: #2d3277;
+  color: #ffe600;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 6px;
+  border-radius: 50%;
+}
+
+.ml-logo-text {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ml-search-visual {
+  flex: 1;
+  min-width: 0; /* Evita que desborde en pantallas angostas */
+  background-color: #ffffff;
+  border-radius: 2px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: #999;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.ml-search-visual span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ml-search-visual svg {
+  flex-shrink: 0;
+}
+
+/* Contenedor principal */
+.main-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  width: 100%;
+}
+
+.product-card {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+
+/* Imagen adaptable */
+.image-wrapper {
+  width: 100%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: auto;
+  max-height: 60vh; /* Evita que ocupe toda la pantalla en PC */
+  display: block;
+  object-fit: contain; /* Muestra el producto completo sin recortarlo */
+}
+
+/* Botones */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 20px 12px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-web {
+  background-color: #3483fa;
+  color: #ffffff;
+}
+
+.btn-web:hover {
+  background-color: #2968c8;
+}
+
+.btn-android {
+  background-color: #00a650;
+  color: #ffffff;
+}
+
+.btn-android:hover {
+  background-color: #008a43;
+}
+
+.btn-ios {
+  background-color: #1c1c1e;
+  color: #ffffff;
+}
+
+.btn-ios:hover {
+  background-color: #000000;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  padding: 0 20px;
+}
+
+/* === AJUSTES PARA CELULARES (pantallas menores a 480px) === */
+@media (max-width: 480px) {
+  .ml-header {
+    padding: 10px 12px;
+  }
+
+  .ml-header-container {
+    gap: 10px;
+  }
+
+  .ml-logo-text {
+    display: none; /* Muestra solo el círculo ML para dar espacio a la barra */
+  }
+
+  .ml-search-visual {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .main-container {
+    padding: 14px 10px;
+    align-items: flex-start;
+  }
+
+  .product-card {
+    border-radius: 6px;
+    padding-bottom: 18px;
+  }
+
+  .buttons-container {
+    padding: 16px 14px 10px;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+}
+
+/* === AJUSTES PARA TABLETS Y ESCRITORIO GRANDE (desde 768px) === */
+@media (min-width: 768px) {
+  .product-card {
+    max-width: 580px;
+  }
+
+  .image-wrapper img {
+    max-height: 450px;
+  }
+
+  .buttons-container {
+    padding: 24px 28px 14px;
+  }
+}
